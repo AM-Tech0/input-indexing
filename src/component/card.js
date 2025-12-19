@@ -1,26 +1,30 @@
 import React,{useState} from 'react'
 const Card = () => {
-    const [input,setInput]=useState(" ");
-    const [submit,setSubmit]=useState("");
-    function changeHandler(event){
+    const [input, setInput]=useState("");
+    function inputHandler(event){
         event.preventDefault();
         setInput(event.target.value);
     }
-    function submitHandler(){
-        setSubmit(input);
-    }
+    const   [submit, setSubmit]=useState("");
+   function submitHandler(event){
+    event.preventDefault();
+    setTimeout(()=>{
+         setSubmit(input);
+    },1000)
+       
+   }
+
   return (
     <div>
         <form onClick={submitHandler}>
             <div>
-            <label>Enter the input that you want to print</label>
-            <input type='text' value={input} onChange={changeHandler}></input>
-        </div>
-        <div>
-            <button type="submit">Submit</button>
-        </div>
+                <label>Enter the data that you want to print.</label>
+                <input type='text' value={input} onChange={inputHandler}></input>
+            </div>
+            <div>
+                <button type='submit'>Submit</button>
+            </div>
         </form>
-        
         <div>
             <p>{submit}</p>
         </div>
